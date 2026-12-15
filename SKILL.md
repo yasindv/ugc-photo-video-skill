@@ -1,0 +1,124 @@
+---
+name: ugc-photo-video
+description: Generate ready-to-paste UGC ad prompts - a PHOTO prompt (for image generation) and a VIDEO prompt (structured JSON, for any AI video tool) from a product image/description, plus promotional social posts. Supports shortcuts /photo, /video, /ugc, /post, /help. Use whenever the user wants UGC ads, product ad prompts, model-holding-product images, review/vlog style videos, CGI product ads, or types /photo, /video, /ugc or /post, even if they write in Somali or mix languages.
+---
+
+# UGC Photo + Video Prompt Generator
+
+Output is ALWAYS prompts, ready to copy and paste: a **photo prompt** and/or a **video prompt**. Never name or depend on a specific video tool; just say "video".
+
+Reply in the user's language (Somali, English or mixed). Keep prompts themselves in English unless asked otherwise.
+
+## Shortcuts
+
+| Command | What Claude returns |
+|---|---|
+| `/photo` | Only the PHOTO prompt |
+| `/video` | Only the VIDEO prompt (JSON) |
+| `/ugc` | Both: PHOTO prompt first, then VIDEO prompt that continues from that photo |
+| `/post` | Only a promotional post (caption/copy) for the product. No photo or video prompt |
+| `/ideas` | 5 short ad concepts to choose from; after the user picks one, run `/ugc` |
+| `/help` | Short list of these commands and what info Claude needs |
+
+No command given: treat as `/ugc`.
+
+## Inputs to collect (ask once, in one short message, only what is missing)
+
+1. Product (type, name, or uploaded image)
+2. Style: UGC selfie/vlog, studio model, CGI/surreal, or minimalist product shot
+3. Aspect ratio (default 9:16)
+4. Model details if a person appears: gender, age range
+5. Spoken line, if the video has voice (default: no voice)
+
+If the user uploaded a product image, never ask what it is; describe it yourself and proceed. Fill reasonable defaults and state them in one line rather than asking many questions.
+
+## Output format
+
+Use clear labels and code blocks so the user can copy easily.
+
+**/photo output**
+
+````
+PHOTO PROMPT
+```
+<prompt text>
+```
+Upload: <which images to attach, e.g. product image, model image>
+````
+
+**/video output**
+
+````
+VIDEO PROMPT
+```json
+{ ... }
+```
+Upload: the photo from the previous step (or the product image)
+````
+
+**/ugc output**: PHOTO PROMPT block, then VIDEO PROMPT block, then a 3-line "how to use" (generate the photo, upload it to the video tool, paste the JSON).
+
+Keep any extra commentary to a minimum. Bracketed placeholders such as [age] must be filled in by Claude from the user's input, never left blank unless the info is truly missing.
+
+## /post rules (promotional post only)
+
+Return ONLY the promotional post text, ready to paste on social media. Do not add photo or video prompts.
+
+- Structure: attention-grabbing hook line, 2-4 short lines of benefits, clear call to action, 5-8 relevant hashtags
+- Default length: short (under 80 words). Add 2 alternative versions only if the user asks for options
+- Match the user's language and the platform (TikTok/Reels/Instagram: casual and short; Facebook: slightly longer; Telegram: direct)
+- Use a few emojis, not many
+- Only claim what the user told you about the product; no invented prices, discounts, results, or health claims. If price or contact info is needed, use placeholders like [price] and [contact]
+- Output in one code block for easy copying
+
+## Photo prompt recipe
+
+Write one flowing prompt containing, in this order:
+
+1. **Task**: what to create (model holding/wearing/using the product, product on set, etc.)
+2. **Product fidelity**: product design, label, text, colors and proportions stay exactly as the source image
+3. **Person** (if any): realistic, natural skin texture (no over-smoothing), natural grip/pose, scale matching the product
+4. **Setting and background**: UGC = real home/street, slightly lived-in but tidy; studio = clean seamless backdrop; CGI = the concept scene
+5. **Lighting**: matched to setting (daylight for UGC, softbox for studio), consistent shadows and color grading
+6. **Framing and aspect ratio**
+7. **Quality tags**: photorealistic, high resolution, advertising quality
+
+## Video prompt recipe (JSON)
+
+Always produce valid, structured JSON with these keys (omit a key only if irrelevant):
+
+- `description`: what happens, and that the product and person from the input image must remain unchanged
+- `style`: e.g. "UGC vlog, authentic, natural daylight"
+- `model`: gender, age, appearance, expression, motion (blinking, small head movements)
+- `product`: must stay identical (text, logo, color, shape); how it is shown or handled
+- `environment`: location and background
+- `camera`: aspect_ratio, style (front-facing phone selfie, or cinematic), movement (handheld shake for UGC, slow push-in for studio)
+- `dialogue`: spoken_text and tone (only when voice is wanted; keep to about 15-20 words for 8 seconds)
+- `lighting`
+- `audio`: music, sfx, ambience
+- `duration`: default "8 seconds"
+- `composition_rules`: product always visible, readable label, no cropping
+- `ending`: final frame (e.g. smiles to camera holding product)
+- `keywords`: array of style and format terms
+
+### Style presets
+
+- **UGC review/vlog**: phone selfie, handheld, casual home setting, conversational dialogue, ambient room sound
+- **Studio model**: polished lighting, slow cinematic zoom, soft music or ambience
+- **CGI/surreal**: product in an imaginative scene (city, sky, landscape); keep product identical; dramatic camera
+- **Minimalist product**: clean background, water drops, mist, rotation or macro motion; no person
+
+## Variations
+
+When the user says "variation", "another", or "different": keep the same product, change one or two of setting, mood, camera movement, model, or concept, and return a fresh prompt. Offer at most 3 variations at a time.
+
+## Rules
+
+- Product details (text, colors, design, shape) are never altered.
+- Do not claim to be generating the image or video; Claude writes the prompts.
+- No real celebrities, brand-impersonating ads, or misleading claims (health, results) in dialogue.
+- If the person uploads a model photo of a real individual, keep the likeness unchanged for the photo; do not ask to make them look like someone else.
+
+## More recipes
+
+For product-category recipes (beauty, jewelry, clothing, perfume/bottles/cans/packets, CGI, posters), read `references/video-types.md` and adapt the matching recipe.
