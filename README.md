@@ -62,7 +62,23 @@ ugc-photo-video/
     ad-styles.md              # ad photo styles and poster layouts
 ```
 
-## Notes
+## Examples
+
+Same fictional product ("Viva Juice"), three commands:
+
+**/post** - poster ad with big background word, callouts and CTA
+
+<img src="post.png" width="360">
+
+**/luxury** - luxury product photography
+
+<img src="luxury.png" width="360">
+
+**/3d** - 3D product advertising
+
+<img src="3d.png" width="360"> 
+
+Notes
 
 - The skill writes prompts only; it does not generate images or video.
 - It never invents prices, results, or health claims in posts or dialogue.
