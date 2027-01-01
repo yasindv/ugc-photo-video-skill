@@ -78,7 +78,7 @@ Same fictional product ("Viva Juice"), three commands:
 
 <img src="3d.png" width="360"> 
 
-Notes
+## Notes
 
 - The skill writes prompts only; it does not generate images or video.
 - It never invents prices, results, or health claims in posts or dialogue.
